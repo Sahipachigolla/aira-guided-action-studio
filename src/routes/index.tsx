@@ -1,23 +1,6 @@
-import { createFileRoute } from "@tanstack/react-router";
-
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
-export const Route = createFileRoute("/")({
-  component: Index,
+import {createFileRoute} from '@tanstack/react-router';
+import {Assistant} from '@/components/aira/assistant';
+export const Route=createFileRoute('/')({
+ head:()=>({meta:[{title:'Aira — Speak naturally. Get everyday things done.'},{name:'description',content:'A friendly voice-first assistant for messages, everyday questions, tickets, shopping and safe payment reviews. Try all five guided demos without a login.'},{property:'og:title',content:'Aira — Your everyday companion'},{property:'og:description',content:'Speak or type, in your own time. Aira guides you through everyday tasks with safe, clearly labelled demos.'},{property:'og:type',content:'website'},{name:'twitter:card',content:'summary_large_image'}]}),
+ component:Assistant,
 });
-
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
-}

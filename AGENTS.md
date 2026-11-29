@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application architecture
+- Keep Aira workflow state and validation in the pure workflows module; UI and optional AI must share it so model output cannot confirm or execute actions.
+- Use TanStack Start server functions for optional AI, with secrets read only inside handlers; this keeps hosted and standalone builds on the same supported application stack.
+- Hold conversation data only in session memory, without database or browser-storage writes; the prototype remains credential-free and minimizes sensitive-data retention.
+- Use the Nitro Node server target in Docker and the managed default target in Lovable; each deployment serves the same routes without introducing another backend.

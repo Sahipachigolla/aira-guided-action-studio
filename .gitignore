@@ -30,3 +30,8 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Local provider secrets (managed .env contains public Cloud configuration only)
+.env.*
+!.env.example
+# Keep private standalone credentials outside this checkout or in .env.local.

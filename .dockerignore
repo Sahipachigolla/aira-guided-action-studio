@@ -1,0 +1,10 @@
+node_modules
+.git
+.jj
+.output
+dist
+.env
+.env.*
+!.env.example
+.lovable
+supabase
